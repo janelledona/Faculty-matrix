@@ -24,25 +24,37 @@ const {
   autoResolveConflict,
 } = require("./conflictEngine");
 
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY =
+const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
+const SUPABASE_KEY = (
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_KEY ||
-  process.env.VITE_SUPABASE_KEY;
+  process.env.VITE_SUPABASE_KEY ||
+  ""
+).trim();
 
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  throw new Error(
-    "Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in backend/.env.",
-  );
-}
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: false },
-});
+const supabase =
+  SUPABASE_URL && SUPABASE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false },
+      })
+    : null;
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
+app.use((req, res, next) => {
+  if (!supabase && req.path.startsWith("/api/")) {
+    const missing = [];
+    if (!SUPABASE_URL) missing.push("SUPABASE_URL");
+    if (!SUPABASE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
+    return res.status(503).json({
+      status: "missing_env",
+      schemaReady: false,
+      error: `Missing Vercel Environment Variable(s): ${missing.join(", ")}. Add them in Vercel Project Settings -> Environment Variables and Redeploy.`,
+    });
+  }
+  next();
+});
 app.use(attachAuth);
 
 // ============================================================================
