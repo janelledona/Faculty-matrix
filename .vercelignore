@@ -1,0 +1,8 @@
+backend/.env
+backend/node_modules
+backend/seed_chmsu.js
+backend/seed_3year_dataset.js
+backend/expand_departments_data.js
+node_modules
+dist
+.git

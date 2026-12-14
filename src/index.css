@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --chmsu-pine-950: #062116;
+  --chmsu-pine-900: #0A2E1F;
+  --chmsu-pine-800: #0D3D29;
+  --chmsu-green: #0B5D36;
+  --chmsu-emerald: #15803D;
+  --chmsu-emerald-light: #22C55E;
+  --chmsu-gold: #EAB308;
+  --chmsu-gold-deep: #CA8A04;
+  --chmsu-amber: #EA580C;
+  --chmsu-canvas: #F3F7F4;
+  --chmsu-border: #DCE7E0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--chmsu-canvas);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* ── CHMSU Institutional Surfaces & Buttons ── */
+.chmsu-gradient {
+  background: linear-gradient(135deg, #093321 0%, #0B5D36 55%, #147A48 100%);
+}
+
+.chmsu-sidebar-bg {
+  background: linear-gradient(180deg, #07271A 0%, #0A3523 55%, #0D422C 100%);
+}
+
+.chmsu-gold-bar {
+  background: linear-gradient(90deg, #0B5D36 0%, #15803D 45%, #EAB308 82%, #F59E0B 100%);
+}
+
+.chmsu-hero-pattern {
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(234, 179, 8, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(34, 197, 94, 0.18) 0%, transparent 45%),
+    linear-gradient(135deg, #072619 0%, #0B472B 52%, #0F5E38 100%);
+}
+
+.chmsu-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.chmsu-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE7E0;
+  box-shadow: 0 1px 2px rgba(9, 51, 33, 0.04), 0 4px 14px -4px rgba(9, 51, 33, 0.05);
+}
+
+.chmsu-card-hover {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.chmsu-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #86EFAC;
+  box-shadow: 0 10px 24px -8px rgba(11, 93, 54, 0.16);
+}
+
+/* ── Scrollbars ── */
+* { scrollbar-width: thin; scrollbar-color: #B7CEC0 transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #B7CEC0; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #0B5D36; }
+
+/* ── Schedule block ── */
+.sched-block {
+  transition: filter .12s, box-shadow .12s, transform .12s;
+  cursor: pointer;
+}
+.sched-block:hover {
+  filter: brightness(.95);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(7, 39, 26, .22);
+  z-index: 20;
+}
+
+/* ── Conflict pulse ── */
+@keyframes cpulse { 0%,100%{opacity:1} 50%{opacity:.45} }
+.cpulse { animation: cpulse 2s ease-in-out infinite; }
+
+/* ── Drag over highlight ── */
+.drop-valid  { background: #ECFDF5 !important; outline: 2px dashed #0B5D36; }
+.drop-invalid{ background: #FFF1F2 !important; outline: 2px dashed #DC2626; }

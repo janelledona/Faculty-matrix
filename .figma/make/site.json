@@ -1,0 +1,13 @@
+{
+  "title": "CHMSU FacultyMatrix · Academic Scheduling System",
+  "description": "Carlos Hilado Memorial State University — Multi-Department Class Plotting and Schedule Management System.",
+  "icons": {
+    "icon": "/chmsu-logo.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false
+  }
+}
